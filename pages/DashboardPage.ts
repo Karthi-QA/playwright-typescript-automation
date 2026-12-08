@@ -15,12 +15,6 @@ export class DashboardPage extends BasePage {
     this.logoutButton = this.page.getByRole("menuitem", { name: "Logout" });
   }
 
-  async navigate(): Promise<void> {
-    await this.navigateTo(
-      "https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index",
-    );
-  }
-
   async logout(): Promise<void> {
     await this.userDropdown.click();
     await this.logoutButton.click();

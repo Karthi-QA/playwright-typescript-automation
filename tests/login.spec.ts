@@ -16,6 +16,7 @@ test.describe("OrangeHRM Login Tests", () => {
     const dashboardPage = new DashboardPage(page);
 
     await loginPage.navigate();
+    await expect(loginPage.loginButton).toBeHidden();
     await loginPage.login(validUser.username, validUser.password);
 
     await expect(dashboardPage.dashboardHeading).toBeVisible();
