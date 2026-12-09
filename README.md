@@ -59,13 +59,13 @@ The framework follows the Page Object Model design pattern.
 
 ## Current Test Coverage
 
-| Module | Test Scenario | Status |
-|---|---|---|
-| Login | Successful login | Implemented |
-| Login | Invalid username | Planned |
-| Login | Invalid password | Planned |
-| Login | Empty credentials | Planned |
-| Login | Logout | Planned |
+| Module | Test Scenario     | Status      |
+| ------ | ----------------- | ----------- |
+| Login  | Successful login  | Implemented |
+| Login  | Invalid username  | Planned     |
+| Login  | Invalid password  | Planned     |
+| Login  | Empty credentials | Planned     |
+| Login  | Logout            | Planned     |
 
 ## Prerequisites
 
@@ -125,7 +125,7 @@ npx playwright test --headed
 Open the HTML report:
 
 ```bash
-npx playwright show-report
+npx playwright show-report & Ctrl + c - to quit
 ```
 
 ## Future Enhancements
