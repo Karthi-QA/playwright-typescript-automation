@@ -1,6 +1,6 @@
 # Playwright TypeScript Automation Framework
 
-End-to-end UI automation framework built using **Playwright, TypeScript, and Page Object Model (POM)**.
+UI test automation framework built using **Playwright, TypeScript, and Page Object Model (POM)**.
 
 This project is created to practise and demonstrate scalable UI automation practices using the OrangeHRM Open Source Demo application.
 
