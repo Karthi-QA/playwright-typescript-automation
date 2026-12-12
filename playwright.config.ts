@@ -30,17 +30,38 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: "on-first-retry",
-
     screenshot: "only-on-failure",
+    launchOptions: {
+      args: ["--start-maximized"],
+    },
   },
 
   /* Configure projects for major browsers */
   projects: [
     {
-      name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      name: "setup",
+      testMatch: "**/auth/setup.ts",
     },
-    //,
+
+    // Project 2: Normal login tests
+    {
+      name: "chromium",
+      testIgnore: ["**/auth/setup.ts", "**/dashboard.spec.ts"],
+      use: {
+        ...devices["Desktop Chrome"],
+      },
+    },
+
+    // Project 3: Tests that use saved authentication
+    {
+      name: "authenticated",
+      testMatch: "**/dashboard.spec.ts",
+      dependencies: ["setup"],
+      use: {
+        ...devices["Desktop Chrome"],
+        storageState: "playwright/.auth/user.json",
+      },
+    },
 
     //{
     //  name: 'firefox',
