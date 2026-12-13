@@ -8,6 +8,9 @@ export class BasePage {
   }
 
   async navigateTo(url: string): Promise<void> {
-    await this.page.goto(url);
+    await this.page.goto(url, {
+      waitUntil: "domcontentloaded",
+      timeout: 60000,
+    });
   }
 }

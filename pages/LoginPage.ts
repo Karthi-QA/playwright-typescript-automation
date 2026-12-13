@@ -25,6 +25,8 @@ export class LoginPage extends BasePage {
   }
 
   async navigate(): Promise<void> {
-    await this.navigateTo("https://opensource-demo.orangehrmlive.com/");
+    await this.navigateTo(
+      "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+    );
   }
 }
