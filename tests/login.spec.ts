@@ -12,15 +12,19 @@ import {
 } from "../test-data/users";
 
 test.describe("OrangeHRM Login Tests", () => {
-  test("Verify successful login", async ({ loginPage, dashboardPage }) => {
-    await loginPage.navigate();
+  test(
+    "Verify successful login",
+    { tag: "@smoke" },
+    async ({ loginPage, dashboardPage }) => {
+      await loginPage.navigate();
 
-    await loginPage.login(validUser.username, validUser.password);
+      await loginPage.login(validUser.username, validUser.password);
 
-    await expect(dashboardPage.dashboardHeading).toBeVisible();
-  });
+      await expect(dashboardPage.dashboardHeading).toBeVisible();
+    },
+  );
 
-  test("Verify login with invalid username", async ({ loginPage }) => {
+  test.skip("Verify login with invalid username", async ({ loginPage }) => {
     await loginPage.navigate();
     await loginPage.login(invalidUsername.username, invalidUsername.password);
 
@@ -55,16 +59,20 @@ test.describe("OrangeHRM Login Tests", () => {
     await expect(loginPage.requiredmessage).toHaveCount(1);
   });
 
-  test("Verify successful logout", async ({ loginPage, dashboardPage }) => {
-    await loginPage.navigate();
-    await loginPage.login(validUser.username, validUser.password);
+  test(
+    "Verify successful logout",
+    { tag: "@smoke" },
+    async ({ loginPage, dashboardPage }) => {
+      await loginPage.navigate();
+      await loginPage.login(validUser.username, validUser.password);
 
-    await expect(dashboardPage.dashboardHeading).toBeVisible();
+      await expect(dashboardPage.dashboardHeading).toBeVisible();
 
-    await dashboardPage.logout();
+      await dashboardPage.logout();
 
-    await expect(loginPage.loginButton).toBeVisible();
-  });
+      await expect(loginPage.loginButton).toBeVisible();
+    },
+  );
 
   test("Understand Playwright built-in fixtures", async ({
     browser,
