@@ -24,7 +24,7 @@ test.describe("OrangeHRM Login Tests", () => {
     },
   );
 
-  test.skip("Verify login with invalid username", async ({ loginPage }) => {
+  test("Verify login with invalid username", async ({ loginPage }) => {
     await loginPage.navigate();
     await loginPage.login(invalidUsername.username, invalidUsername.password);
 

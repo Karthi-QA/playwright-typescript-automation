@@ -20,6 +20,7 @@ export default defineConfig({
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 1,
   /* Opt out of parallel tests on CI. */
+  // workers: 2,
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: "html",
@@ -29,12 +30,8 @@ export default defineConfig({
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    browserName: "chromium",
     trace: "on-first-retry",
     screenshot: "only-on-failure",
-    launchOptions: {
-      args: ["--start-maximized"],
-    },
   },
 
   /* Configure projects for major browsers */
@@ -50,6 +47,11 @@ export default defineConfig({
       testIgnore: ["**/auth/setup.ts", "**/dashboard.spec.ts"],
       use: {
         ...devices["Desktop Chrome"],
+        viewport: null,
+        deviceScaleFactor: undefined,
+        launchOptions: {
+          args: ["--start-maximized"],
+        },
       },
     },
 
@@ -60,18 +62,23 @@ export default defineConfig({
       dependencies: ["setup"],
       use: {
         ...devices["Desktop Chrome"],
+        viewport: null,
+        deviceScaleFactor: undefined,
+        launchOptions: {
+          args: ["--start-maximized"],
+        },
         storageState: "playwright/.auth/user.json",
       },
     },
 
-    //{
-    //  name: 'firefox',
-    //  use: { ...devices['Desktop Firefox'] },
+    // {
+    //   name: "firefox",
+    //   use: { ...devices["Desktop Firefox"], viewport: null },
     // },
 
     // {
-    //   name: 'webkit',
-    //   use: { ...devices['Desktop Safari'] },
+    //   name: "webkit",
+    //   use: { ...devices["Desktop Safari"], viewport: null },
     // },
 
     /* Test against mobile viewports. */
