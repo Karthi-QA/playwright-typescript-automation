@@ -1,9 +1,4 @@
 name: Playwright Tests
-run: |
-        pwd
-        ls -la
-        ls -la tests
-        npx playwright test --list
 on:
   push:
     branches: [ main, master ]
@@ -22,6 +17,12 @@ jobs:
       run: npm ci
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
+    - name: Debug test directory
+      run: |
+        pwd
+        ls -la
+        ls -la tests
+        npx playwright test --list
     - name: Run Playwright tests
       run: npx playwright test
     - uses: actions/upload-artifact@v4
