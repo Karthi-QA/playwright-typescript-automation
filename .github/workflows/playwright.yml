@@ -19,23 +19,20 @@ jobs:
       run: npx playwright install --with-deps
     - name: Debug test discovery
       run: |
-          echo "Current commit:"
-          git rev-parse --short HEAD
+          echo "Node version:"
+          node --version
 
-          echo "Playwright config on GitHub:"
-          cat playwright.config.ts
+          echo "Playwright version:"
+          npx playwright --version
 
-          echo "Test files:"
-          find tests -type f
+          echo "Installed dependencies:"
+          npm ls @playwright/test
 
-          echo "Chromium discovery:"
-          npx playwright test --list --project=chromium || true
+          echo "Package configuration:"
+          cat package.json
 
-          echo "Setup discovery:"
-          npx playwright test --list --project=setup || true
-
-          echo "Authenticated discovery:"
-          npx playwright test --list --project=authenticated || true
+          echo "Test discovery with explicit pattern:"
+          npx playwright test --list --project=chromium --test-match="**/*.spec.ts"
     - name: Run Playwright tests
       run: npx playwright test
     - uses: actions/upload-artifact@v4
