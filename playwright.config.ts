@@ -14,8 +14,6 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests",
 
-  // Ignore work-related tests
-  testIgnore: ["work/**"],
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -47,7 +45,11 @@ export default defineConfig({
     // Project 2: Normal login tests
     {
       name: "chromium",
-      testIgnore: ["**/auth/setup.ts", "**/dashboard.spec.ts", "**/work/**"],
+      testIgnore: [
+        "**/auth/setup.ts",
+        "**/dashboard.spec.ts",
+        "**/tests/work/**",
+      ],
       use: {
         ...devices["Desktop Chrome"],
         viewport: null,
