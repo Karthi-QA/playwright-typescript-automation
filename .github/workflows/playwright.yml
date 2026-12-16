@@ -1,4 +1,9 @@
 name: Playwright Tests
+run: |
+        pwd
+        ls -la
+        ls -la tests
+        npx playwright test --list
 on:
   push:
     branches: [ main, master ]
