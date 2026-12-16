@@ -17,12 +17,19 @@ jobs:
       run: npm ci
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
-    - name: Debug test directory
+    - name: Debug test discovery
       run: |
-        pwd
-        ls -la
-        ls -la tests
-        npx playwright test --list
+          echo "Checking auth folder"
+          ls -la tests/auth
+
+          echo "Checking Chromium project"
+          npx playwright test --list --project=chromium
+
+          echo "Checking Setup project"
+          npx playwright test --list --project=setup
+
+          echo "Checking Authenticated project"
+          npx playwright test --list --project=authenticated
     - name: Run Playwright tests
       run: npx playwright test
     - uses: actions/upload-artifact@v4
