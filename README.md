@@ -1,17 +1,21 @@
-# Playwright TypeScript Automation Framework
+# Playwright TypeScript Automation
 
-UI test automation framework built using **Playwright, TypeScript, and Page Object Model (POM)**.
-
-This project is created to practise and demonstrate scalable UI automation practices using the OrangeHRM Open Source Demo application.
+A UI test automation project built using **Playwright with TypeScript**, following the Page Object Model (POM) design pattern. This project is part of my hands-on learning journey to develop practical automation framework skills.
 
 ## Tech Stack
 
-- **Language:** TypeScript
-- **Automation Tool:** Playwright
-- **Test Runner:** Playwright Test
-- **Design Pattern:** Page Object Model (POM)
-- **Version Control:** Git & GitHub
-- **CI/CD:** GitHub Actions
+- Playwright
+- TypeScript
+- Node.js
+- Visual Studio Code
+- Git & GitHub
+- GitHub Actions
+
+## Application Under Test
+
+**OrangeHRM Demo Application**
+
+https://opensource-demo.orangehrmlive.com/
 
 ## Project Structure
 
@@ -22,73 +26,83 @@ playwright-typescript-automation/
 │   └── workflows/
 │       └── playwright.yml
 │
+├── auth/
+│   └── setup.ts
+│
 ├── pages/
 │   ├── BasePage.ts
 │   ├── LoginPage.ts
 │   └── DashboardPage.ts
 │
-├── tests/
-│   └── login.spec.ts
+├── playwright/
+│   └── .auth/
 │
 ├── test-data/
-├── utils/
+│   └── users.ts
+│
+├── tests/
+│   ├── auth/
+│   ├── dashboard.spec.ts
+│   ├── login.spec.ts
+│   └── ...
+│
+├── fixtures/
+│   └── test.fixtures.ts
 │
 ├── playwright.config.ts
 ├── package.json
-├── package-lock.json
-├── tsconfig.json
-└── .gitignore
+└── README.md
 ```
 
-## Application Under Test
+_The structure above represents the main framework components; additional test files and folders may be added as the project grows._
 
-**OrangeHRM Open Source Demo**
+## Concepts Implemented
 
-https://opensource-demo.orangehrmlive.com/
+### TypeScript Fundamentals
 
-## Framework Design
+- Variables, data types and functions
+- Arrays and objects
+- Interfaces and classes
+- Arrow functions
+- Generics and asynchronous programming
+- Promises and async/await
 
-The framework follows the Page Object Model design pattern.
+### Playwright UI Automation
 
-- **BasePage:** Contains common page-level functionality.
-- **LoginPage:** Contains login page locators and login actions.
-- **DashboardPage:** Contains dashboard page locators and related actions.
-- **Tests:** Contains test scenarios and assertions.
-- **Test Data:** Will hold reusable test data as the framework evolves.
-- **Utils:** Will contain reusable helper functions when required.
+- Browser, context and page handling
+- Locators and web element interactions
+- Assertions
+- Page Object Model (POM)
+- Reusable methods and BasePage
+- Custom fixtures
+- Test hooks and execution lifecycle
+- Authentication using storage state
+- Test annotations and tags
+- Test filtering using grep and grepInvert
+- Auto-waiting and timeout handling
+- Retry mechanisms
+- Parallel execution and workers
+- Browser projects (Chromium, Firefox and WebKit)
+- Test execution and debugging
 
-## Current Test Coverage
+### Framework Configuration
 
-| Module | Test Scenario     | Status      |
-| ------ | ----------------- | ----------- |
-| Login  | Successful login  | Implemented |
-| Login  | Invalid username  | Planned     |
-| Login  | Invalid password  | Planned     |
-| Login  | Empty credentials | Planned     |
-| Login  | Logout            | Planned     |
+- Centralized Playwright configuration
+- Browser and project configuration
+- Test execution settings
+- Screenshots on test failure
+- Trace collection on retry
+- Environment-based execution settings
 
-## Prerequisites
+### GitHub Actions – CI Integration
 
-Make sure the following are installed:
+- GitHub Actions workflow configuration
+- Automated test execution on push and pull requests
+- Dependency and browser installation
+- HTML report generation
+- Workflow artifact upload
 
-- Node.js
-- npm
-- Visual Studio Code (recommended)
-- Git
-
-## Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/Karthi-QA/playwright-typescript-automation.git
-```
-
-Navigate to the project directory:
-
-```bash
-cd playwright-typescript-automation
-```
+## Running Tests
 
 Install dependencies:
 
@@ -102,18 +116,10 @@ Install Playwright browsers:
 npx playwright install
 ```
 
-## Execution
-
 Run all tests:
 
 ```bash
 npx playwright test
-```
-
-Run a specific test file:
-
-```bash
-npx playwright test tests/login.spec.ts
 ```
 
 Run tests in headed mode:
@@ -122,22 +128,70 @@ Run tests in headed mode:
 npx playwright test --headed
 ```
 
-Open the HTML report:
+Run a specific test file:
 
 ```bash
-npx playwright show-report & Ctrl + c - to quit
+npx playwright test tests/login.spec.ts
 ```
 
-## Future Enhancements
+Run tests using a tag:
 
-- Expand login test coverage.
-- Implement employee management workflows.
-- Improve test data management.
-- Add reusable fixtures and utilities.
-- Implement API testing.
-- Integrate automated execution with GitHub Actions.
-- Improve reporting and debugging capabilities.
+```bash
+npx playwright test --grep "@smoke"
+```
 
----
+Run tests excluding a tag:
 
-**Note:** This is an ongoing learning and portfolio project. The framework will be enhanced incrementally as new Playwright concepts and automation practices are explored.
+```bash
+npx playwright test --grep-invert "@smoke"
+```
+
+View the HTML report:
+
+```bash
+npx playwright show-report
+```
+
+## CI Execution
+
+The project uses GitHub Actions to execute automated tests whenever code is pushed to or a pull request is created against the configured branches.
+
+Workflow file:
+
+`.github/workflows/playwright.yml`
+
+Test execution results and HTML reports are uploaded as workflow artifacts.
+
+## Learning Roadmap
+
+The project is continuously evolving.
+
+### Upcoming UI Automation Topics
+
+- Advanced locators and assertions
+- Dropdowns and alerts
+- Frames and iframes
+- Multiple tabs and windows
+- File upload and download
+- Web tables and date pickers
+- Shadow DOM
+- Network interception and mocking
+- Advanced debugging and reporting
+
+### Upcoming API Automation
+
+- API testing fundamentals
+- HTTP methods and status codes
+- Playwright APIRequestContext
+- GET, POST, PUT, PATCH and DELETE requests
+- API response validation
+- Reusable API framework
+- API and UI integration testing
+
+## Project Goal
+
+To build a maintainable and scalable automation framework using Playwright and TypeScript, gain practical experience in UI and API automation, and strengthen my skills in modern test automation and CI/CD practices.
+
+## Repository
+
+[GitHub – Playwright TypeScript Automation](https://github.com/Karthi-QA/playwright-typescript-automation)
