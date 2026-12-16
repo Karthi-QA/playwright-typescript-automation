@@ -19,17 +19,23 @@ jobs:
       run: npx playwright install --with-deps
     - name: Debug test discovery
       run: |
-          echo "Checking auth folder"
-          ls -la tests/auth
+          echo "Current commit:"
+          git rev-parse --short HEAD
 
-          echo "Checking Chromium project"
-          npx playwright test --list --project=chromium
+          echo "Playwright config on GitHub:"
+          cat playwright.config.ts
 
-          echo "Checking Setup project"
-          npx playwright test --list --project=setup
+          echo "Test files:"
+          find tests -type f
 
-          echo "Checking Authenticated project"
-          npx playwright test --list --project=authenticated
+          echo "Chromium discovery:"
+          npx playwright test --list --project=chromium || true
+
+          echo "Setup discovery:"
+          npx playwright test --list --project=setup || true
+
+          echo "Authenticated discovery:"
+          npx playwright test --list --project=authenticated || true
     - name: Run Playwright tests
       run: npx playwright test
     - uses: actions/upload-artifact@v4
