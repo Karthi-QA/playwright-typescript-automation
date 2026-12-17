@@ -1,6 +1,7 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "../../fixtures/api.fixtures";
+import { UserAPI } from "../../api/usersAPI";
 
-test("Verify POST user API", async ({ request }) => {
+test("Verify POST user API", async ({ userAPI }) => {
   // Request body
   const requestBody = {
     name: "Karthik",
@@ -8,21 +9,14 @@ test("Verify POST user API", async ({ request }) => {
     email: "karthik@example.com",
   };
 
-  // Print request body
-  console.log("Request Body:", JSON.stringify(requestBody, null, 2));
-
   // Send POST request
-  const response = await request.post(
-    "https://jsonplaceholder.typicode.com/users",
-    {
-      data: requestBody,
-    },
-  );
+  const response = await userAPI.createUser(requestBody);
 
   // Get response body
   const responseBody = await response.json();
 
   // Print response
+  console.log("Request Body:", JSON.stringify(requestBody, null, 2));
   console.log("Status Code:", response.status());
   console.log("Response Body:", JSON.stringify(responseBody, null, 2));
 

@@ -34,6 +34,11 @@ export default defineConfig({
     trace: "on-first-retry",
     screenshot: "only-on-failure",
   },
+  use: {
+    baseURL: "https://jsonplaceholder.typicode.com",
+    trace: "on-first-retry",
+    screenshot: "only-on-failure",
+  },
 
   /* Configure projects for major browsers */
   projects: [

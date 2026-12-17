@@ -1,9 +1,7 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "../../fixtures/api.fixtures";
 
-test("Verify GET user API", async ({ request }) => {
-  const response = await request.get(
-    "https://jsonplaceholder.typicode.com/users/1",
-  );
+test("Verify GET user API", async ({ userAPI }) => {
+  const response = await userAPI.getUser(1);
 
   // Print status code
   console.log("Status Code:", response.status());
