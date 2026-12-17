@@ -32,4 +32,10 @@ export class UserAPI {
   async deleteUser(userId: number) {
     return await this.request.delete(`/users/${userId}`);
   }
+
+  async getOrangeHRMEmployee(employeeId: number) {
+    return await this.request.get(
+      `https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/pim/employees/${employeeId}`,
+    );
+  }
 }
