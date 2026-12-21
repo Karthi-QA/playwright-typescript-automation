@@ -26,6 +26,8 @@ export const test = base.extend<MyFixtures>({
     await loginPage.navigate();
     await loginPage.login(validUser.username, validUser.password);
 
+    console.log("Login successful:", loginPage.getPage().url());
+
     await use(dashboardPage);
 
     // Teardown

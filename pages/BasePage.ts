@@ -13,4 +13,8 @@ export class BasePage {
       timeout: 60000,
     });
   }
+
+  getPage(): Page {
+    return this.page;
+  }
 }
