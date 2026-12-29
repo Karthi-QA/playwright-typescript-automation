@@ -93,4 +93,34 @@ test.describe("OrangeHRM Login Tests", () => {
   }) => {
     await expect(loggedInPage.dashboardHeading).toBeVisible();
   });
+
+  test("Verify login error using or locator", async ({ page }) => {
+    // Navigate to OrangeHRM login page
+    await page.goto(
+      "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+    );
+
+    // Enter invalid credentials
+    await page.locator('input[name="username"]').fill("InvalidUser");
+    await page.locator('input[name="password"]').fill("InvalidPassword");
+
+    // Click Login
+    await page.locator('button[type="submit"]').click();
+
+    // Define possible notification locators
+    const invalidCredentials = page.getByText("Invalid credentials");
+    const requiredMessage = page.getByText("Required");
+
+    // Combine both locators using OR
+    const notification = invalidCredentials.or(requiredMessage);
+
+    // Verify that at least one matching notification is visible
+    await expect(notification.first()).toBeVisible();
+    console.log(await notification.count());
+
+    console.log(
+      "Notification detected: " + (await notification.first().innerText()),
+    );
+    console.log("Notification count: " + (await notification.count()));
+  });
 });

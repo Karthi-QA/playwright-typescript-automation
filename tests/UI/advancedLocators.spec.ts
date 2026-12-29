@@ -34,6 +34,22 @@ test("Verify advanced locators", async ({ loggedInPage }) => {
   // Locate all employee rows
   const employeeRows = page.locator(".oxd-table-card");
 
+  const firstEmployee = page.locator(".oxd-table-card").first();
+
+  const employeeText = await firstEmployee.evaluate((element) => {
+    return element.textContent;
+  });
+
+  console.log("First employee:", employeeText);
+
+  const employeeNames = await page
+    .locator(".oxd-table-card")
+    .evaluateAll((rows) => {
+      return rows.map((row) => row.textContent?.trim());
+    });
+
+  console.log("Employee rows:", employeeNames);
+
   // Locate buttons inside employee rows
   const rowButtons = employeeRows.locator("button");
 
@@ -49,23 +65,23 @@ test("Verify advanced locators", async ({ loggedInPage }) => {
   // Wait until employee rows are available
   await expect(employeeRows.first()).toBeVisible();
 
-  // Get the first employee row
-  const firstEmployee = employeeRows.first();
+  // // Get the first employee row
+  // const firstEmployee = employeeRows.first();
 
-  // Get the second employee row
-  const secondEmployee = employeeRows.nth(1);
+  // // Get the second employee row
+  // const secondEmployee = employeeRows.nth(1);
 
-  // Get the third employee row
-  const thirdEmployee = employeeRows.nth(2);
+  // // Get the third employee row
+  // const thirdEmployee = employeeRows.nth(2);
 
-  // Get the last employee row
-  const lastEmployee = employeeRows.last();
+  // // Get the last employee row
+  // const lastEmployee = employeeRows.last();
 
-  // Print employee details
-  console.log("First Employee:", await firstEmployee.innerText());
-  console.log("Second Employee:", await secondEmployee.innerText());
-  console.log("Third Employee:", await thirdEmployee.innerText());
-  console.log("Last Employee:", await lastEmployee.innerText());
+  // // Print employee details
+  // console.log("First Employee:", await firstEmployee.innerText());
+  // console.log("Second Employee:", await secondEmployee.innerText());
+  // console.log("Third Employee:", await thirdEmployee.innerText());
+  // console.log("Last Employee:", await lastEmployee.innerText());
 
   // Wait until the employee table has at least one visible row
   await expect(employeeRows.first()).toBeVisible();
