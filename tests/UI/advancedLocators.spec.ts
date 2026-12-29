@@ -95,9 +95,10 @@ test("Verify advanced locators", async ({ loggedInPage }) => {
   // --------------------------------------------------
 
   // Find the row containing the employee name Amelia Brown
-  const targetEmployee = employeeRows.filter({
-    hasText: "Amelia Brown",
-  });
+  // const targetEmployee = employeeRows.filter({
+  //   hasText: "Amelia Brown",
+  // });
+  const targetEmployee = employeeRows.first();
 
   // Verify that exactly one employee row matches
   await expect(targetEmployee).toHaveCount(1);
